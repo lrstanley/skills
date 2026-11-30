@@ -120,6 +120,6 @@ the user asks.
 
 ## 4. Report
 
-Use the main report format. In the Review item, give `tests tier`, the shard count, and
-one line of totals: deleted, merged, strengthened, deflaked, documented. List each in
-**Fixed** with its id and test name. Coverage changes, if measured, go in **Checks**.
+Use the main report format. In the Review item, give `tests tier` and the shard count,
+and add a nested line of totals: deleted, merged, strengthened, deflaked, documented.
+Coverage changes, if measured, go in the sentences after the list.

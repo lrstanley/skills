@@ -150,7 +150,7 @@ the user decide. Running out of budget is not approval.
 Report as one markdown list, rendered directly, never inside a code fence.
 One top-level item per group, each with its emoji and bold label, and at most
 one nested level beneath it. One line per finding, no further detail. Omit a
-group that has nothing in it, except Review and Checks.
+group that has nothing in it, except Review.
 
 ```markdown
 - 🔍 **Review**: <tier> (<why>), <N> rounds, <model and effort>
