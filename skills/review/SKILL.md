@@ -19,6 +19,11 @@ Run read-only reviewers over a change, judge their findings yourself, fix the
 real ones with the smallest change, and repeat until only nits remain. You
 are the only one who edits. Reviewers report.
 
+Work silently until step 6: the step 6 report is the only text the user sees.
+Every round's tier, lenses, findings, verdicts, and fixes go into the ledger
+and reach the user through that report. Speak earlier only when the run cannot
+go on without the user, such as an unavailable model they named.
+
 The user may add arguments: a scope, a model, a round count, or lenses to add
 or skip. Their arguments override every default below.
 
@@ -76,14 +81,14 @@ or reformat. Scope, first match wins:
 
 The change is base to working tree, untracked files included. Use one diff
 command for every round. Write the intent and what is out of scope in 1-2
-sentences. Run the checks that cover the change and note any that are missing
+sentences for the reviewer brief. Run the checks that cover the change and note any that are missing
 or were failing before. Done when the diff holds the change and nothing else.
 
 ## 2. Triage
 
 Pick the tier and lenses from the Budget table, using the lens triggers in
 [references/lenses.md](references/lenses.md). When in doubt between tiers,
-take the higher one. State the tier, lenses, and budget in one line.
+take the higher one. Record the tier, lenses, and budget in the ledger.
 
 ## 3. Start reviewers
 
@@ -150,18 +155,13 @@ group that has nothing in it, except Review and Checks.
 ```markdown
 - 🔍 **Review**: <tier> (<why>), <N> rounds, <model and effort>
   - Lenses: <lenses>
-  - Diff: <before> -> <after> lines
-- 🧪 **Checks**: <what ran and passed; failures or pre-existing warnings>
-- ✅ **Fixed**
-  - `<id>` `<file>:<line>` <what changed>
-- 🚫 **Declined**
-  - `<id>` <one-line reason>
+  - Diff: `<before> -> <after>` lines
+- 🧹 **Nits**: <fixed> fixed, <declined> declined
+  - `<id>` <what changed, or why declined>
 - ⚠️ **Open**
   - `<id>` <both sides, briefly>
 - 📌 **Follow-ups**
   - <out-of-scope or breaking item worth tracking>
-- 🧹 **Nits**: <fixed> fixed, <declined> declined
-  - `<id>` <what changed, or why declined>
 ```
 
 After the list, add at most 2-3 short sentences for what the list cannot

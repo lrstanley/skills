@@ -28,7 +28,7 @@ test code, not a diff.
    so a test stays with the code it covers, and balanced by line count. Use fewer shards
    when the test code is small (one shard under roughly 2000 lines). Never split one
    package or test file across shards.
-4. State the shard list, test file and line counts, and the suite result in a few lines.
+4. Record the shard list, test file and line counts, and the suite result in the ledger.
 
 ## 2. Reviewers
 
