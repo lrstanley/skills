@@ -13,7 +13,7 @@ metadata:
   role: expert
   scope: implementation
   output-format: code
-  related-skills: golang
+  related-skills: golang, tui-testing
 ---
 
 # Go TUI Development
@@ -30,9 +30,9 @@ Default library choices:
   hand-computing widths, joining strings, compositing overlays, or hit testing by X/Y.
 - **Testing: steep** (`github.com/lrstanley/steep`) for model, component, and exec
   (any binary) tests, snapshots, and failure recordings. Not `teatest` or `go-snaps`.
-- **Driving a TUI as an agent: `reel session`** (reel CLI, from the steep repo) to run,
-  observe, and verify terminal programs that have no steep tests, such as third-party
-  libraries being fixed or extended.
+- **Running, observing, or screenshotting a TUI as an agent: `reel session`** (reel CLI,
+  from the steep repo). Load the `tui-testing` skill before the first session, for any
+  program: ours without steep tests, third-party libraries, examples, and demos.
 
 bloom and steep are pre-1.0 and evolve quickly. Their reference files here are maps;
 read the linked `llms.txt` docs for current APIs before writing code.
@@ -59,7 +59,7 @@ Load detailed guidance based on context:
 | Lip Gloss v2 | `references/libraries/lipgloss-v2.md` | Always load when changing layout math inside styled regions, or when using colors, borders, padding, joins, placement, tables, lists, trees, or the compositor |
 | Bubbles v2 | `references/libraries/bubbles-v2.md` | Always load when integrating or troubleshooting Bubbles components such as spinner, textinput, textarea, list, table, tree, viewport, progress, help, paginator, or filepicker |
 | Layout & Motion (bloom) | `references/libraries/bloom.md` | Always load when building or changing screen layout, panes, sizing, responsive collapse, scrolling, dialogs/modals, dropdowns, toasts, mouse handling, focus, animations, transitions, or effects |
-| Testing & Driving TUIs (steep, reel) | `references/libraries/steep.md` | Always load when writing or fixing TUI tests, snapshots, golden files, recordings, demo tapes, migrating from `teatest` / `go-snaps`, or when an agent needs to run and observe a terminal program (`reel session`) |
+| Testing & Driving TUIs (steep, reel) | `references/libraries/steep.md` | Always load when writing or fixing TUI tests, snapshots, golden files, recordings, demo tapes, or migrating from `teatest` / `go-snaps`. To run and observe a program, load the `tui-testing` skill |
 | Chroma | `references/libraries/chroma-v2.md` | Use when adding syntax highlighting, terminal formatters, chroma styles, or `chromatint` integration |
 | Bubbletint | `references/libraries/bubbletint-v2.md` | Load before building theme registries, tint switching, dynamic theme updates, or theme-aware Chroma output via `chromatint` |
 | Nerd Fonts | `references/libraries/go-nf.md` | Always load when rendering Nerd Font icons or glyphs in user-visible UI so fallback and detection behavior stay correct |
@@ -163,8 +163,8 @@ func main() {
 - Build screen layout (panes, overlays, dialogs, toasts, mouse targets, focus, animation)
   with bloom; reach for manual Lip Gloss joins/placement only inside small leaf components
   or code that does not use bloom (see `references/libraries/bloom.md`)
-- Write new TUI tests with steep, and observe real behavior with `reel session` when
-  working on programs without steep tests (see `references/libraries/steep.md`)
+- Write new TUI tests with steep (see `references/libraries/steep.md`), and run every
+  program you need to look at in a `reel session` (see the `tui-testing` skill)
 - Account for borders in layout calculations (subtract 2 from height for top+bottom border
   or use `<style>.GetVerticalBorderSize()` / `GetVerticalFrameSize()`)
 - Derive width **per layout region**: do not reuse one `m.width - N` for full-bleed chrome
@@ -198,6 +198,8 @@ func main() {
   or bloom covers the need
 - Rely on remembered bloom/steep API names; check the linked docs, since both are pre-1.0
 - Use `time.Sleep` to wait for a TUI in tests or `reel session`; wait on screen content
+- Drive a TUI with tmux, `expect`, or `script`; a `reel session` covers keys, waits,
+  screen text, colors, and stills
 
 ## Knowledge Reference
 

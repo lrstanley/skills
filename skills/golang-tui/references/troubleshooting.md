@@ -63,9 +63,10 @@ To see what a program actually draws, use the reel CLI from steep (see
 `references/libraries/steep.md`) instead of guessing from code:
 
 - **Agents** (and scripts): `reel session` starts the program in a detached terminal,
-  sends keys, waits for text, and prints the screen as text, JSON, or a PNG still. Use it
-  for programs without steep tests, including third-party libraries we are fixing.
-  <https://getsteep.dev/cli/sessions.md>
+  sends keys, waits for text, and prints the screen as text, color (ANSI), JSON, or a PNG
+  still. Use it for any program you need to look at, including third-party libraries we
+  are fixing.
+  The `tui-testing` skill has the session loop and rules.
 - **Go tests**: a steep harness with failure recordings shows exactly what the screen
   looked like when a test failed; open the `.cast` in the
   [inspector](https://inspector.getsteep.dev/) to step through events.

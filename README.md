@@ -174,6 +174,7 @@ in subagents, and needs `jq`.
 | [mermaid-diagrams](skills/mermaid-diagrams/SKILL.md) | Create software diagrams with Mermaid -- sequence, flowcharts, ERD, C4, and more. |
 | [kubernetes-specialist](skills/kubernetes-specialist/SKILL.md) | Deploy and manage Kubernetes workloads -- manifests, Helm, RBAC, debugging, and GitOps. |
 | [kubernetes-upgrade-analysis](skills/kubernetes-upgrade-analysis/SKILL.md) | Read-only analysis of a cluster and its Flux/Argo CD repos ahead of a cluster or component upgrade -- API deprecations, per-component compatibility, upgrade headroom, and a standardized, skimmable report with a batched upgrade plan. |
+| [tui-testing](skills/tui-testing/SKILL.md) | Drive, observe, and screenshot any terminal program with `reel session` (and steep for Go tests), instead of tmux or sleep loops. |
 | [tui-design](skills/tui-design/SKILL.md) | Terminal UI design patterns -- layouts, color schemes, keyboard navigation, and dashboards. |
 | [unslop](skills/unslop/SKILL.md) | Cut AI tells from writing by detecting and rewriting common AI-generated patterns. |
 | [sharpen](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. Invoked explicitly with `/sharpen`. |

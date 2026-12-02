@@ -9,7 +9,7 @@ formats and effects:
 | --- | --- | --- |
 | steep | `go get github.com/lrstanley/steep@latest` | Go tests of Bubble Tea models, components, or any command on a pseudo-terminal |
 | reel | `go get github.com/lrstanley/steep/reel@latest` | Recording or rendering a terminal from Go outside a test (demos, tooling, custom effects) |
-| reel CLI | `go install github.com/lrstanley/steep/cmd/reel@latest` | Anything without Go: VHS tapes, tape-based tests, recording, rendering `.cast` files, and `reel session` for agents |
+| reel CLI | `go install github.com/lrstanley/steep/cmd/reel@latest` | Anything without Go: VHS tapes, tape-based tests, recording, rendering `.cast` files, and `reel session` for agents (see the `tui-testing` skill) |
 
 All three are pre-1.0. This file stays high level on purpose. **Read the docs for the
 current API before writing code**; do not rely on memory for option or method names.
@@ -89,33 +89,10 @@ The harness is bound to the `testing.TB` it was created with, and most methods c
 
 ## reel session: agents driving any TUI
 
-`reel session` (`reel s`) runs a program in a detached, recorded terminal and drives it
-one command at a time, reading the screen back as text, JSON, or an image. It needs no
-code, so use it whenever an agent has to operate or verify a terminal program that does
-**not** have steep tests: third-party libraries and apps we are fixing, debugging, or
-adding features to, reproducing a reported bug, or checking a change end to end by hand.
-
-```console
-reel s start --name app --size 100x30 -- go run ./cmd/app
-reel s wait --text "Ready"
-reel s key down down enter
-reel s type "query"
-reel s wait --idle 500ms --print
-reel s screen            # cheap text view of the current screen
-reel s still -o shot.png # look at it as an image when layout or color matters
-reel s stop -o repro.gif -o repro.cast
-```
-
-Guidance for agents (details and flags in <https://getsteep.dev/cli/sessions.md> and
-<https://getsteep.dev/cli/commands/session.md>):
-
-- Never `sleep` between commands; use `reel s wait` (text, regexp, gone, idle).
-- Prefer `reel s screen` (text) for checks; use JSON for colors/cursor, and stills only
-  when visual inspection is needed. Save stills under a temp directory, not the repo.
-- Use `--json` and the stable exit codes for scripted flows, and `reel s do` with a tape
-  to batch several steps in one call.
-- Stop sessions you start. Stopping with outputs keeps the recording as evidence.
-- If the code under test is ours and in Go, turn the reproduction into a steep test.
+`reel session` (`reel s`) runs any program in a detached, recorded terminal and drives it
+one command at a time. It is how an agent runs, observes, or screenshots a TUI, whether or
+not it has steep tests. Load the `tui-testing` skill for the session loop and rules. If the
+code under test is ours and in Go, turn the reproduction into a steep test.
 
 ## reel CLI and reel library
 
