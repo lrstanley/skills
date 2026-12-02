@@ -34,6 +34,15 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/master-moved.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -56,6 +65,15 @@
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/wakapi.sh\" claude-code",
             "async": true,
             "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/master-moved.sh\"",
+            "timeout": 10
           }
         ]
       }

@@ -26,7 +26,8 @@ plugin root for all of them.
 ├── hooks/
 │   ├── hooks.json         # Claude Code hooks (auto-discovered; Claude format)
 │   ├── codex.json         # Codex hooks (selected by plugin.json extensions.com.openai.hooks)
-│   └── wakapi.sh          # shared Wakapi sync; no-ops unless a Wakapi config exists
+│   ├── wakapi.sh          # shared Wakapi sync; no-ops unless a Wakapi config exists
+│   └── master-moved.sh    # Claude Code only: in linked worktrees, reports new default-branch commits
 └── mcp.json               # (optional) MCP servers, same spec version as plugin.json
 ```
 
@@ -54,6 +55,9 @@ plugin root for all of them.
   `$WAKATIME_HOME/.wakatime.cfg` (`~/.wakatime.cfg` by default) has an `api_url` whose host is outside `wakatime.com`,
   an API key, and `wakatime-cli` is installed. It does not install the CLI or write a
   config.
+- `hooks/master-moved.sh` runs only from `hooks/hooks.json` (`UserPromptSubmit` and
+  `PostToolUse`). It stays silent outside linked git worktrees, on the default branch, and
+  in subagents, and reports each new default-branch commit once per worktree.
 - All files must resolve within the repository root. Do not add symlinks that point outside
   of it.
 - Dev-only content (`.github/`, `.agents/skills/`, `test-prompts/`, `tmp/`) is not part of the

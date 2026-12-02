@@ -118,7 +118,7 @@ npx skills add lrstanley/skills -s golang -g -y
 ├── .claude-plugin/      # Claude Code marketplace manifest
 ├── .agents/plugins/     # Codex marketplace manifest
 ├── skills/              # one directory per skill, each containing a SKILL.md
-├── hooks/               # Claude Code and Codex Wakapi time-tracking hooks
+├── hooks/               # Wakapi time tracking, and default-branch notices for worktrees
 ├── remotes.yaml         # skills synced from upstream repositories (see `task sync`)
 └── .github/             # sync/install scripts, patches, and repository tooling
 ```
@@ -147,6 +147,15 @@ config. Syncs run in the background, at most once a minute.
 api_url = https://wakapi.example.com/api
 api_key = your-key
 ```
+
+## :twisted_rightwards_arrows: Parallel worktrees
+
+When Claude Code runs in a linked git worktree, a hook checks after each prompt and tool
+call whether the default branch (`master` or `main`) has commits the worktree's branch
+lacks, for example work landed from another worktree. It lists each new commit once and
+asks the agent to skim them, rebase and adapt at a natural checkpoint if one is relevant,
+and otherwise ignore them. It does nothing in the main checkout, on the default branch, or
+in subagents, and needs `jq`.
 
 ## :brain: Skills
 
