@@ -1,11 +1,11 @@
-diff --git a/skills/kubernetes-specialist/SKILL.md b/skills/kubernetes-specialist/SKILL.md
-index 21ffb27..4cbdd92 100644
---- a/skills/kubernetes-specialist/SKILL.md
-+++ b/skills/kubernetes-specialist/SKILL.md
-@@ -11,7 +11,6 @@ metadata:
-   role: specialist
-   scope: infrastructure
+diff --git a/plugin/skills/kubernetes-specialist/SKILL.md b/plugin/skills/kubernetes-specialist/SKILL.md
+index 7b596a4..c878282 100644
+--- a/plugin/skills/kubernetes-specialist/SKILL.md
++++ b/plugin/skills/kubernetes-specialist/SKILL.md
+@@ -13,7 +13,6 @@ metadata:
    output-format: manifests
+   upstream-docs: https://kubernetes.io/docs/home/
+   baseline: "Kubernetes 1.35"
 -  related-skills: devops-engineer, cloud-architect, sre-engineer, terraform-engineer, security-reviewer, chaos-engineer
  ---
  
